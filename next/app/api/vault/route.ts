@@ -1,5 +1,7 @@
 import {allowed, limited} from '../limits';
 import { unstable_cache } from 'next/cache';
+import { NextRequest } from 'next/server';
+import { response, summaries } from '../visitor';
 
 const firstPage = unstable_cache(async () => {
   const { projectId } = JSON.parse(process.env.NEXT_PUBLIC_FIREBASE_CONFIG!);
@@ -17,12 +19,13 @@ const firstPage = unstable_cache(async () => {
   }));
 }, ['somnia-newest-page', process.env.NEXT_PUBLIC_FIREBASE_CONFIG ?? ''], { revalidate: 30 });
 
-export async function GET() {
+// Votes come with the dreams, so each card appears complete. Only the dream text is shared between visitors.
+export async function GET(req: NextRequest) {
   if (!allowed('vault', 300)) return limited();
   try {
-    return Response.json(await firstPage(), {
-      headers: { 'Cache-Control': 'private, max-age=15' },
-    });
+    const dreams: { id: string; text: string }[] = await firstPage();
+    const stats = dreams.length ? await summaries(req, dreams.map(dream => dream.id)).catch(() => ({})) : {};
+    return response(req, { dreams, stats });
   } catch {
     return new Response(null, { status: 503 });
   }

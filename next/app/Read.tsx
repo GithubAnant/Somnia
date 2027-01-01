@@ -3,15 +3,16 @@
 import { collection, limit, onSnapshot, orderBy, query, startAfter, type QueryDocumentSnapshot } from "firebase/firestore";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { db } from "./firebase";
-import Social, {Pfp, useStats} from "./Social";
+import Social, {Pfp, useStats, type AllStats} from "./Social";
 import styles from "./Read.module.css";
 
 type Dream = {
   id: string;
   text: string;
 };
+export type Preview = { dreams: Dream[]; stats: AllStats };
 
-export default function Read({ onWrite, preview }: { onWrite: () => void; preview: Dream[] | null }) {
+export default function Read({ onWrite, preview }: { onWrite: () => void; preview: Preview | null }) {
   const [failed, setFailed] = useState(false);
   const [pages, setPages] = useState<QueryDocumentSnapshot[][]>([]);
   const [requested, setRequested] = useState(1);
@@ -67,7 +68,7 @@ export default function Read({ onWrite, preview }: { onWrite: () => void; previe
     const unique: Dream[] = [];
     const rows = pages.length
       ? pages.flatMap(page => page.map(doc => ({id: doc.id, text: doc.get("text")})))
-      : preview ?? [];
+      : preview?.dreams ?? [];
     for (const {id, text} of rows) {
         if (typeof text !== "string") continue;
         const key = text.normalize("NFC").trim().replace(/\s+/gu, " ").toLowerCase();
@@ -78,7 +79,7 @@ export default function Read({ onWrite, preview }: { onWrite: () => void; previe
     return unique;
   }, [pages, preview]);
 
-  const stats = useStats(dreams?.map(dream=>dream.id).join(",") ?? "");
+  const stats = useStats(dreams?.map(dream=>dream.id).join(",") ?? "", preview?.stats);
   return (
     <section className={styles.read} aria-labelledby="dream-vault-heading">
       <h1 id="dream-vault-heading" className={styles.heading}>

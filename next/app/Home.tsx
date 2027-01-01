@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import Read from './Read';
+import Read, { type Preview } from './Read';
 import Write from './Write';
 
 const links = [
@@ -17,7 +17,7 @@ export default function Home() {
   const [visited, setVisited] = useState(reading);
   if (reading && !visited) setVisited(true);
   const open = (path: string) => { if (location.pathname !== path) history.pushState(null, '', path); };
-  const [preview, setPreview] = useState<{id: string; text: string}[] | null>(null);
+  const [preview, setPreview] = useState<Preview | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/vault', {signal: controller.signal})

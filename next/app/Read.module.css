@@ -28,6 +28,7 @@
   padding: 9px 0;
   overflow: auto;
   overscroll-behavior-y: contain;
+  animation: appear 400ms ease-out;
   list-style: none;
 }
 
@@ -67,6 +68,12 @@
   border-right-color: transparent;
   border-radius: 50%;
   animation: spin 850ms linear infinite;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes spin {

@@ -18,30 +18,32 @@ export function Pfp({seed}:{seed:string}) {
   return <svg className={styles.pfp} viewBox="0 0 64 64" aria-hidden dangerouslySetInnerHTML={{__html:pfp(seed)}}/>;
 }
 
-export function useStats(ids:string) {
-  const [stats,setStats] = useState<Record<string,Stats>>({});
+// null means the votes couldn't be loaded, so the buttons still show.
+export type AllStats = Record<string,Stats|null>;
+
+export function useStats(ids:string, preview?:AllStats) {
+  const [loaded,setLoaded] = useState<AllStats>({});
+  const stats = {...preview,...loaded};
+  const missing = ids.split(',').filter(id=>id && !(id in stats)).join(',');
   useEffect(()=>{
-    if (!ids) return;
+    if (!missing) return;
     const controller = new AbortController();
-    const keys = ids.split(',');
-    async function load() {
-      for(let i=0;i<keys.length;i+=50) {
-        const query = new URLSearchParams();
-        keys.slice(i,i+50).forEach(id=>query.append('id',id));
-        const result = await request(endpoint+'?'+query,{signal:controller.signal});
-        setStats(current=>({...current,...result}));
-      }
-    }
-    load().catch(()=>{});
+    const keys = missing.split(',').slice(0,50); // The rest follow when these arrive.
+    const query = new URLSearchParams(keys.map(id=>['id',id]));
+    request(endpoint+'?'+query,{signal:controller.signal})
+      .catch(()=>Object.fromEntries(keys.map(id=>[id,null])))
+      .then(result=>{ if (!controller.signal.aborted) setLoaded(current=>({...current,...result})); });
     return ()=>controller.abort();
-  },[ids]);
+  },[missing]);
   return stats;
 }
 
-export default function Social({id, initial}:{id:string;initial?:Stats}) {
+export default function Social({id, initial}:{id:string;initial?:Stats|null}) {
   const [local,setLocal] = useState<Stats>();
-  const stats = local ?? initial;
+  const stats = local ?? initial ?? undefined;
   const [open,setOpen] = useState(false);
+  const [opened,setOpened] = useState(false); // Stays mounted after the first open, so closing can animate.
+  const loading = useRef<Promise<void>|null>(null);
   const [replies,setReplies] = useState<Reply[]>([]);
   const [draft,setDraft] = useState('');
   const [busy,setBusy] = useState(false);
@@ -51,13 +53,18 @@ export default function Social({id, initial}:{id:string;initial?:Stats}) {
     const rows = await request(endpoint+'?comments&id='+encodeURIComponent(id)+(before?'&before='+encodeURIComponent(before):''));
     setReplies(old=>before?[...old,...rows]:rows);
   }
+  // Starts when the pointer reaches the button, so comments are usually there by the click.
+  function load() {
+    if (!stats?.count) return;
+    loading.current ??= read().catch(()=>setError('Comments didn’t load. Close and reopen to try again.')).finally(()=>{loading.current=null});
+  }
   async function run(action:()=>Promise<void>, message:string) {
     if (busy) return;
     setBusy(true);
     setError('');
     try { await action(); } catch { setError(message); } finally { setBusy(false); }
   }
-  function post(data:object):Promise<Stats> {
+  function post(data:object):Promise<Stats & {comment:string}> {
     return request(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,...data})});
   }
   // Show votes at once and save them in order. The last click wins; a failed save restores the last saved vote.
@@ -91,11 +98,13 @@ export default function Social({id, initial}:{id:string;initial?:Stats}) {
     </button>;
   }
   return <div className={styles.social}>
-    <div className={styles.actions}>
+    <div className={styles.actions} data-ready={initial!==undefined || !!local}>
       <div className={styles.votes} role="group" aria-label="Vote">{arrow(1)}<output aria-label="Score">{stats?.score ?? '–'}</output>{arrow(-1)}</div>
-      <button aria-expanded={open} onClick={()=>{
+      <button aria-expanded={open} onPointerEnter={()=>{if (!open && !replies.length) load()}} onClick={()=>{
+        setOpened(true);
         setOpen(!open);
-        if (!open) run(()=>read(),'Comments didn’t load. Close and reopen to try again.');
+        setError('');
+        if (!open) load();
       }}>
         <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden fill="currentColor">
           <path d="M21.5 11.5c0 4.8-4.2 8.5-9.5 8.5-1.5 0-2.9-.3-4.1-.8L3 21l1.3-4.7a7.8 7.8 0 0 1-1.8-4.8C2.5 6.7 6.7 3 12 3s9.5 3.7 9.5 8.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
@@ -104,16 +113,16 @@ export default function Social({id, initial}:{id:string;initial?:Stats}) {
         {stats?.count ? `${stats.count} ${stats.count===1?'comment':'comments'}` : 'Comment'}
       </button>
     </div>
-    {open && <section className={styles.thread} aria-label="Comments">
+    {opened && <section className={styles.thread} data-open={open} inert={!open} aria-label="Comments"><div>
       <form onSubmit={event=>{
         event.preventDefault();
         if (!draft.trim()) return;
         run(async()=>{
           nonce.current ||= crypto.randomUUID();
-          const {count} = await post({body:draft,nonce:nonce.current});
+          const {count,comment} = await post({body:draft,nonce:nonce.current});
           setLocal(current=>({...(current ?? stats ?? {score:0,mine:0}),count}));
           setDraft(''); nonce.current='';
-          await read();
+          setReplies(old=>old.some(reply=>reply.id===comment)?old:[{id:comment,body:draft.trim()},...old]);
         },'Comment not posted. Try again.');
       }}>
         <textarea aria-label="Anonymous comment" placeholder="Comment anonymously…" maxLength={1000}
@@ -129,13 +138,13 @@ export default function Social({id, initial}:{id:string;initial?:Stats}) {
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>
         </button>
       </form>
-      {replies.map(reply=><article key={reply.id}>
+      {replies.map(reply=><article key={reply.id}><div>
         <Pfp seed={id+':'+reply.id} />
         <div><strong>Anonymous</strong><p>{reply.body}</p></div>
-      </article>)}
+      </div></article>)}
       {replies.length>0 && replies.length<(stats?.count??0) &&
         <button disabled={busy} onClick={()=>run(()=>read(replies.at(-1)?.id),'Older comments didn’t load. Try again.')}>Older comments</button>}
-    </section>}
+    </div></section>}
     {error && <p className={styles.error} role="alert">{error}</p>}
   </div>;
 }

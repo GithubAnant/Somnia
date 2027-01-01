@@ -1,32 +1,9 @@
 import {allowed, limited} from '../limits';
 import {database, validId} from '../../server';
-import {createHash, randomUUID} from 'node:crypto';
 import {FieldValue} from 'firebase-admin/firestore';
-import {NextRequest, NextResponse} from 'next/server';
+import {NextRequest} from 'next/server';
+import {response, summaries, visitor, voter} from '../visitor';
 
-// Totals: social/{dream}. One vote per browser: social/{dream}/votes/{voter}. Comments: comments/{id}.
-type Totals = {score?: number; count?: number};
-const visitor = (req: NextRequest) => req.cookies.get('somnia-id')?.value;
-function voter(req: NextRequest, id: string) {
-  return createHash('sha256').update(id + ':' + (visitor(req) ?? '')).digest('hex');
-}
-async function summaries(req: NextRequest, ids: string[]) {
-  const db = database();
-  const totals = ids.map(id => db.doc(`social/${id}`));
-  const votes = visitor(req) ? ids.map(id => db.doc(`social/${id}/votes/${voter(req, id)}`)) : [];
-  const docs = await db.getAll(...totals, ...votes);
-  return Object.fromEntries(ids.map((id, i) => {
-    const {score = 0, count = 0} = (docs[i].data() ?? {}) as Totals;
-    return [id, {score, count, mine: docs[ids.length + i]?.get('value') ?? 0}];
-  }));
-}
-function response(req: NextRequest, data: unknown) {
-  const res = NextResponse.json(data, {headers: {'Cache-Control': 'private, no-store'}});
-  if (!visitor(req)) res.cookies.set('somnia-id', randomUUID(), {
-    httpOnly: true, sameSite: 'strict', secure: req.nextUrl.protocol === 'https:', maxAge: 31536000, path: '/',
-  });
-  return res;
-}
 const refuse = (status: number) => new Response(null, {status});
 // Held in memory for a minute at most, never stored.
 const address = (req: NextRequest) => req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local';
@@ -89,7 +66,7 @@ export async function POST(req: NextRequest) {
       return true;
     });
     if (!found) return refuse(404);
-    return response(req, (await summaries(req, [id]))[id]);
+    return response(req, {...(await summaries(req, [id]))[id], ...(comment && {comment: ref.id})});
   } catch {
     return refuse(503);
   }
