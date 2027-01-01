@@ -53,28 +53,27 @@ export function pfp(seed: string) {
       (r() < .5 ? `<circle cx="${pick([12,52])}" cy="${n(12,17)}" r="${n(2.2,3.5)}" fill="${pick(glows)}"/>` : '');
   }
 
+  // Asleep and faceless: the tilt, pillow, blanket and z's say it without any features.
   function human() {
-    const skin = pick(skins), hair = pick(hairs), top = pick(['#131a38','#3c2f78','#1b5566','#7a3557','#e1ddec']);
-    const style = Math.floor(r() * 6), asleep = r() < .6, ink = '#1a1020';
+    const skin = pick(skins), hair = pick(hairs), cloth = pick(['#26336b','#4a3a92','#1f6072','#8a3f66','#c9c3e6']);
+    const style = Math.floor(r() * 6), side = pick([1,-1]), tilt = n(12,20);
     const back = [
       '', // short
-      `<path d="M15 32Q15 11 32 11T49 32V56H15Z" fill="${hair}"/>`, // long
+      `<path d="M15 32Q15 11 32 11T49 32V58H15Z" fill="${hair}"/>`, // long
       `<circle cx="32" cy="10" r="6.5" fill="${hair}"/>`, // bun
       [[18,24],[24,16],[32,13],[40,16],[46,24],[17,33],[47,33]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${hair}"/>`).join(''), // curls
-      `<path d="M15 32Q15 11 32 11T49 32V43Q49 46 45 46H19Q15 46 15 43Z" fill="${hair}"/>`, // bob
-      `<path d="M13 60V32Q13 9 32 9T51 32V60Z" fill="${top}"/>`, // hood
+      `<path d="M15 32Q15 11 32 11T49 32V41Q49 46 44 46H20Q15 46 15 41Z" fill="${hair}"/>`, // bob
+      '', // nightcap
     ][style];
-    const fringe = style === 5
-      ? `<path d="M20 31Q20 16 32 16T44 31Q39 22 32 22T20 31Z" fill="${hair}"/>`
-      : r() < .5 ? `<path d="M18.5 32Q17 14 32 14T45.5 32Q43 24 36 22Q28 27 18.5 32Z" fill="${hair}"/>`
+    const fringe = r() < .5 ? `<path d="M18.5 32Q17 14 32 14T45.5 32Q43 24 36 22Q28 27 18.5 32Z" fill="${hair}"/>`
       : `<path d="M18.5 32Q17 14 32 14T45.5 32Q44 25 42 25H22Q20 25 18.5 32Z" fill="${hair}"/>`;
-    return `<circle cx="32" cy="27" r="23" fill="${glow}" opacity=".16"/>${back}<path d="M8 68Q9 52 26 51H38Q55 52 56 68Z" fill="${top}"/>
-      <path d="M27 42h10v9q-5 5-10 0z" fill="${skin}"/><path d="M27 46q5 4 10 0v3q-5 3-10 0z" fill="#000" opacity=".18"/>
-      <path d="M19.5 30Q19.5 17 32 17T44.5 30Q44.5 47 32 47T19.5 30Z" fill="${skin}"/>${fringe}` +
-      both(asleep ? `<path d="M23 34q3 2.6 6 0" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linecap="round"/>` : `<circle cx="26.2" cy="33.5" r="1.9" fill="${ink}"/>`) +
-      both(`<circle cx="23.5" cy="38.5" r="2.2" fill="#ff7d8c" opacity=".3"/>`) +
-      `<path d="M29.5 40.5q2.5 2 5 0" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>` +
-      (r() < .25 ? both(`<circle cx="26" cy="33.8" r="4.3" fill="none" stroke="${ink}" stroke-width="1.2"/>`) + `<path d="M30.3 33.5h3.4" stroke="${ink}" stroke-width="1.2"/>` : '');
+    const cap = style === 5 ? `<path d="M18 24Q20 9 34 8Q50 8 54 25Q46 17 45 24Z" fill="${cloth}"/><rect x="16.5" y="21" width="31" height="6" rx="3" fill="${glow}"/><circle cx="54" cy="27" r="3.6" fill="${glow}"/>` : '';
+    const z = (x: number, y: number, w: number) => `<path d="M${x} ${y}h${w}l${-w} ${w}h${w}" fill="none" stroke="${glow}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return `<circle cx="32" cy="27" r="23" fill="${glow}" opacity=".14"/>` +
+      `<g transform="${side < 0 ? 'matrix(-1 0 0 1 64 0)' : ''}"><rect x="18" y="33" width="50" height="24" rx="11" fill="#dfe3f5" transform="rotate(-8 43 45)"/>` +
+      `<g transform="translate(2 4) rotate(${tilt} 32 40)">${back}<path d="M19.5 30Q19.5 17 32 17T44.5 30Q44.5 47 32 47T19.5 30Z" fill="${skin}"/>${fringe}${cap}</g>` +
+      `<path d="M-2 68V55Q14 44 32 48T66 51V68Z" fill="${cloth}"/><path d="M-2 55Q14 44 32 48T66 51" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.4"/></g>` +
+      (side > 0 ? z(13,20,5) + z(8,11,3.5) : z(46,20,5) + z(52.5,11,3.5));
   }
 
   const art = draw();
