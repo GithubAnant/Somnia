@@ -1,5 +1,7 @@
 import localFont from 'next/font/local';
 import './globals.css';
+import sky from './sky.webp';
+import skyPhone from './sky-phone.webp';
 
 // Preloaded, with size-matched fallbacks, so text never moves when a font arrives.
 const montserrat = localFont({ variable: '--font-montserrat', display: 'block', src: [
@@ -17,5 +19,11 @@ export const metadata = { title: 'Somnia', description: 'Somnia. Share your wild
 export const viewport = { themeColor: '#000000' };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${montserrat.variable} ${lato.variable} ${roboto.variable}`}><body>{children}</body></html>;
+  return <html lang="en" className={`${montserrat.variable} ${lato.variable} ${roboto.variable}`}>
+    <head>
+      <link rel="preload" as="image" href={skyPhone.src} media="(max-width:600px) and (orientation:portrait)" fetchPriority="high" />
+      <link rel="preload" as="image" href={sky.src} media="(min-width:600.1px), (orientation:landscape)" fetchPriority="high" />
+    </head>
+    <body>{children}</body>
+  </html>;
 }

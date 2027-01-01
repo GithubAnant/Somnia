@@ -7,8 +7,8 @@ import Read from './Read';
 import Write from './Write';
 
 const links = [
-  ['LinkedIn', 'Anant Singhal', 'https://www.linkedin.com/in/anant-singhal-linkdn/', faLinkedin],
-  ['GitHub', 'GithubAnant', 'https://github.com/GithubAnant', faGithub],
+  ['LinkedIn', 'https://www.linkedin.com/in/anantsinghal1/', faLinkedin],
+  ['GitHub', 'https://github.com/GithubAnant', faGithub],
 ] as const;
 
 export default function Home() {
@@ -55,16 +55,16 @@ export default function Home() {
         </button>
         <p className="brand">Somnia</p>
         <p className="tagline">Share your wildest dreams.</p>
-        <p className="madeBy">Made by Anant</p>
-        {links.map(([site, name, url, {icon: [width, height,,, path]}]) => (
-          <a key={site} href={url} target="_blank" rel="noopener noreferrer">
-            <svg width="22" height="22" viewBox={`0 0 ${width} ${height}`} aria-hidden>
-              <path fill="currentColor" d={String(path)}/>
-            </svg>
-            <span><strong>{site}</strong>{name}</span>
-            <svg className="out" width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>
-          </a>
-        ))}
+        <div className="madeBy">
+          <p>Made by<strong>Anant Singhal</strong></p>
+          {links.map(([site, url, {icon: [width, height,,, path]}]) => (
+            <a key={site} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Anant on ${site}`}>
+              <svg width="20" height="20" viewBox={`0 0 ${width} ${height}`} aria-hidden>
+                <path fill="currentColor" d={String(path)}/>
+              </svg>
+            </a>
+          ))}
+        </div>
       </dialog>
     </>
   );

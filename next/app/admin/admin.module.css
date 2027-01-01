@@ -1,6 +1,6 @@
 .page, .signIn {position:relative;isolation:isolate;min-height:100dvh;background:none;color:#e6eef5;font:15px/1.5 var(--font-roboto),sans-serif}
 /* The sky stays still while the list scrolls. */
-.page::before, .signIn::before {content:"";position:fixed;inset:0;z-index:-1;background:#03182a url('/assets/images/sky.webp') center/cover}
+.page::before, .signIn::before {content:"";position:fixed;inset:0;z-index:-1;background:#03182a center/cover;background-image:var(--sky)}
 .page button:focus-visible, .signIn button:focus-visible, .page a:focus-visible, .page input:focus-visible, .page select:focus-visible {outline:2px solid #85ddff;outline-offset:2px}
 .page button:disabled, .signIn button:disabled {cursor:default;opacity:.55}
 
