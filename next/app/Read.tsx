@@ -10,7 +10,7 @@ type Dream = {
   text: string;
 };
 
-export default function Read({ onWrite }: { onWrite: () => void }) {
+export default function Read({ onWrite, preview }: { onWrite: () => void; preview: Dream[] | null }) {
   const [failed, setFailed] = useState(false);
   const [pages, setPages] = useState<QueryDocumentSnapshot[][]>([]);
   const [requested, setRequested] = useState(1);
@@ -60,21 +60,21 @@ export default function Read({ onWrite }: { onWrite: () => void }) {
   }, [pages, more, requested]);
 
   const dreams = useMemo(() => {
-    if (!pages.length) return null;
+    if (!pages.length && !preview) return null;
     const seen = new Set<string>();
     const unique: Dream[] = [];
-    for (const page of pages) {
-      for (const doc of page) {
-        const {text} = doc.data();
+    const rows = pages.length
+      ? pages.flatMap(page => page.map(doc => ({id: doc.id, text: doc.get("text")})))
+      : preview ?? [];
+    for (const {id, text} of rows) {
         if (typeof text !== "string") continue;
         const key = text.normalize("NFC").trim().replace(/\s+/gu, " ").toLowerCase();
         if (!key || seen.has(key)) continue;
         seen.add(key);
-        unique.push({id: doc.id, text});
-      }
+        unique.push({id, text});
     }
     return unique;
-  }, [pages]);
+  }, [pages, preview]);
 
   return (
     <section className={styles.read} aria-labelledby="dream-vault-heading">
