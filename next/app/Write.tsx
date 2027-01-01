@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { db } from './firebase';
 import styles from './Write.module.css';
 
-const dreamHint = 'Write about year dreams here....(minimum 50 words)';
+const dreamHint = 'Write about your dreams here....';
 
 type Notice = {
   kind: 'success' | 'error';
@@ -28,7 +28,7 @@ export default function Write() {
 
   async function postDream(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (posting.current || dream.length < 50) return;
+    if (posting.current || !dream.trim()) return;
 
     posting.current = true;
     setIsPosting(true);
