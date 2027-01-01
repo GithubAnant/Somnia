@@ -31,6 +31,7 @@ export default function SignIn() {
 
   return <main className={styles.signIn}>
     <div>
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden><path fill="#fff" d="M12 0Q12.8 11.2 24 12Q12.8 12.8 12 24Q11.2 12.8 0 12Q11.2 11.2 12 0Z"/></svg>
       <h1>Somnia admin</h1>
       <p>{code ? 'Create the one passkey that opens this page.' : 'Owner only.'}</p>
       <button className={styles.primary} disabled={busy} onClick={enter}>{busy ? 'Waiting…' : code ? 'Create passkey' : 'Sign in with passkey'}</button>
