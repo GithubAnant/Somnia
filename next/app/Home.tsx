@@ -47,7 +47,7 @@ export default function Home() {
         <div hidden={reading}><Write /></div>
         <div hidden={!reading}>{visited && <Read preview={preview} onWrite={() => open('/')} />}</div>
       </main>
-      <dialog aria-label="Menu" ref={drawer} onClick={e => {
+      <dialog className="drawer" aria-label="Menu" ref={drawer} onClick={e => {
         if (e.clientX > e.currentTarget.getBoundingClientRect().right) e.currentTarget.close();
       }}>
         <button className="close" aria-label="Close menu" onClick={() => drawer.current?.close()}>

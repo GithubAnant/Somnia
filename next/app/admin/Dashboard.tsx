@@ -53,6 +53,9 @@ export default function Dashboard() {
   const [error, setError] = useState('');
   const [undo, setUndo] = useState<{kind: Kind; id: string} | null>(null);
   const timer = useRef(0);
+  const [asking, setAsking] = useState<{kind: Kind; id: string; text: string} | null>(null);
+  const confirm = useRef<HTMLDialogElement>(null);
+  const ask = (kind: Kind, id: string, text: string) => { setAsking({kind, id, text}); confirm.current?.showModal(); };
 
   async function run(key: string, work: () => Promise<unknown>, done?: () => void) {
     setBusy(key);
@@ -80,12 +83,12 @@ export default function Dashboard() {
   const total = data?.[tab].length ?? 0;
   const dreamText = new Map(data?.dreams.map(dream => [dream.id, dream.text]));
 
-  const removeButton = (kind: Kind, id: string) => <button className={styles.remove} disabled={!!busy} onClick={() => remove(kind, id)}>
+  const removeButton = (kind: Kind, id: string, text: string) => <button className={styles.remove} disabled={!!busy} onClick={() => ask(kind, id, text)}>
     <Icon name="remove" />{busy === id ? 'Removing…' : 'Remove'}</button>;
   const comment = (row: Row) => <article key={row.id} className={styles.comment}>
     <Pfp seed={`${row.dream}:${row.id}`} />
     <div><p className={styles.who}>Anonymous <When at={row.at} /></p><Text>{row.text}</Text></div>
-    {removeButton('comments', row.id)}
+    {removeButton('comments', row.id, row.text)}
   </article>;
 
   return <main className={styles.page}>
@@ -129,7 +132,7 @@ export default function Dashboard() {
               <p className={styles.who}>{tab === 'removed' ? kind === 'dreams' ? 'Dream' : 'Comment' : 'Anonymous'} <When at={row.at} /></p>
               {tab === 'removed'
                 ? <button className={styles.restore} disabled={!!busy} onClick={() => restore(kind, id)}><Icon name="restore" />{busy === id ? 'Restoring…' : 'Restore'}</button>
-                : removeButton('dreams', id)}
+                : removeButton('dreams', id, row.text)}
             </div>
             <Text>{row.text}</Text>
             {tab === 'dreams' && <div className={styles.numbers}>
@@ -142,6 +145,19 @@ export default function Dashboard() {
           </li>;
         })}</ul>}
     </div>
+    <dialog ref={confirm} className={styles.confirm} aria-labelledby="confirm-title" onClick={event => {
+      if (event.target === event.currentTarget) event.currentTarget.close(); // A click outside the box cancels.
+    }}>
+      <div>
+        <h2 id="confirm-title">Remove this {asking?.kind === 'comments' ? 'comment' : 'dream'}?</h2>
+        <blockquote>{asking?.text}</blockquote>
+        <p>It moves to Removed. You can bring it back any time.</p>
+        <div>
+          <button autoFocus onClick={() => confirm.current?.close()}>Cancel</button>
+          <button className={styles.danger} onClick={() => { confirm.current?.close(); if (asking) remove(asking.kind, asking.id); }}>Yes, remove</button>
+        </div>
+      </div>
+    </dialog>
     <div role="status">{undo && <div className={styles.toast}>{undo.kind === 'dreams' ? 'Dream' : 'Comment'} removed
       <button disabled={!!busy} onClick={() => restore(undo.kind, undo.id)}>Undo</button></div>}</div>
   </main>;

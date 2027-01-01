@@ -21,13 +21,13 @@ nav button:focus-visible {outline:2px solid #85ddff;outline-offset:-8px;border-r
 .star svg {position:relative;transition:transform .7s cubic-bezier(.22,1,.36,1)}
 nav button:nth-of-type(2)[aria-pressed=true] ~ .star {transform:translateX(100%)}
 nav button:nth-of-type(2)[aria-pressed=true] ~ .star svg {transform:rotate(90deg)}
-dialog {margin:0;padding:72px 12px 20px;max-height:none;height:100dvh;width:min(300px,84vw);flex-direction:column;border:0;border-right:1px solid #ffffff1f;color:white;background:#03182a center/cover;background-image:linear-gradient(#020c14cc,#020c1499 45%,#020c14e6),var(--sky);transform:translateX(-100%);transition:transform .35s cubic-bezier(.22,1,.36,1),overlay .35s allow-discrete,display .35s allow-discrete}
-dialog[open] {display:flex;transform:none}
-dialog::backdrop {background:#0000;transition:background .35s,overlay .35s allow-discrete,display .35s allow-discrete}
-dialog[open]::backdrop {background:#000a}
-@starting-style {dialog[open] {transform:translateX(-100%)} dialog[open]::backdrop {background:#0000}}
+.drawer {margin:0;padding:72px 12px 20px;max-height:none;height:100dvh;width:min(300px,84vw);flex-direction:column;border:0;border-right:1px solid #ffffff1f;color:white;background:#03182a center/cover;background-image:linear-gradient(#020c14cc,#020c1499 45%,#020c14e6),var(--sky);transform:translateX(-100%);transition:transform .35s cubic-bezier(.22,1,.36,1),overlay .35s allow-discrete,display .35s allow-discrete}
+.drawer[open] {display:flex;transform:none}
+.drawer::backdrop {background:#0000;transition:background .35s,overlay .35s allow-discrete,display .35s allow-discrete}
+.drawer[open]::backdrop {background:#000a}
+@starting-style {.drawer[open] {transform:translateX(-100%)} .drawer[open]::backdrop {background:#0000}}
 .close {position:absolute;top:6px;left:clamp(4px,1.4vw,24px);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-.close:focus-visible,dialog a:focus-visible {outline:2px solid #85ddff;outline-offset:-2px}
+.close:focus-visible,.drawer a:focus-visible {outline:2px solid #85ddff;outline-offset:-2px}
 .brand,.tagline {margin:0;padding:0 12px}
 .brand {font:600 28px/1.2 var(--font-montserrat),sans-serif}
 .tagline {margin-top:6px;color:#c3d3e0;font-size:15px}

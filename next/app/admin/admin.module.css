@@ -60,6 +60,17 @@
 @keyframes breathe {to {opacity:.45}}
 .page .error, .signIn .error {margin:16px 0 0;color:#ffb49c}
 .page .error {margin:0 0 16px}
+.confirm {width:min(420px,100% - 32px);padding:0;border:1px solid #ffffff24;border-radius:22px;background:#06131d;color:#e6eef5}
+.confirm[open] {animation:appear .25s cubic-bezier(.22,1,.36,1)}
+.confirm::backdrop {background:#000000b3}
+.confirm > div {padding:24px}
+.confirm h2 {margin:0;font:600 20px/1.3 var(--font-montserrat),sans-serif}
+.confirm blockquote {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:14px 0;font:17px/1.5 var(--font-lato),sans-serif;overflow-wrap:anywhere}
+.confirm p {margin:0 0 24px;color:#a3b6c6;font-size:14px}
+.confirm div div {display:flex;justify-content:flex-end;gap:8px}
+.confirm button {min-height:44px;padding:0 20px;border-radius:99px;background:#ffffff14;font-weight:500;transition:background .15s}
+.confirm .danger {background:#ffb49c;color:#2a0f06}
+@keyframes appear {from {opacity:0;transform:translateY(10px)}}
 .toast {position:fixed;z-index:3;left:50%;bottom:24px;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 20px;border:1px solid #ffffff26;border-radius:99px;background:#000;white-space:nowrap;transform:translateX(-50%);animation:rise .35s cubic-bezier(.22,1,.36,1)}
 .toast button {min-height:36px;padding:0 14px;border-radius:99px;color:#9fd8ff;font-weight:500}
 @keyframes rise {from {opacity:0;transform:translate(-50%,16px)}}
@@ -67,6 +78,8 @@
 @media (hover:hover) {
   .remove:not(:disabled):hover {background:#ffb49c1f;color:#ffb49c}
   .restore:not(:disabled):hover, .toast button:hover {background:#9fd8ff1f}
+  .confirm button:hover {background:#ffffff26}
+  .confirm .danger:hover {background:#ffc8b5}
   .tabs button:hover {color:#d3dce5}
   .tabs button[aria-pressed=true]:hover, .links a:hover, .links button:hover, .numbers button:hover {color:white}
   .signIn .primary:hover {background:white}
