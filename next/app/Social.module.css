@@ -1,11 +1,12 @@
 .pfp {display:block;flex:none;width:36px;height:36px;border-radius:50%}
-.social {margin-top:18px;color:#e2ebf3;font:14px/1.5 Roboto,sans-serif}
+.social {margin-top:18px;color:#e2ebf3;font:14px/1.5 var(--font-roboto),sans-serif}
 .actions,.votes,.social footer,.social button {display:flex;align-items:center}
 .actions {gap:8px}
 .social button {gap:8px;justify-content:center;min-height:36px;min-width:36px;border-radius:99px;transition:background .15s,color .15s}
 .votes,.actions>button {background:#ffffff14;border-radius:99px}
 .actions>button {padding:0 14px 0 12px;font-weight:500}
-.social button:hover,.actions>button[aria-expanded=true] {background:#ffffff24}
+.actions>button[aria-expanded=true] {background:#ffffff24}
+@media(hover:hover){.social button:hover {background:#ffffff24}}
 .social button:active svg {scale:.88}
 .social button:focus-visible {outline:2px solid #85ddff;outline-offset:2px}
 .votes button[aria-pressed=true] {color:#85ddff}
@@ -21,7 +22,7 @@
 .social textarea::placeholder {color:#a3b6c6}
 .social footer {justify-content:space-between;margin-top:10px;font-size:13px;color:#a3b6c6}
 .social footer button {background:#dbeeff;color:#102235;font-weight:500;min-height:32px;padding:0 16px}
-.social footer button:hover {background:white}
+@media(hover:hover){.social footer button:hover {background:white}}
 .social footer button:disabled {background:#ffffff1f;color:#c9d6e0}
 .thread article {display:flex;gap:10px;padding-top:18px}
 .thread article>div {min-width:0}

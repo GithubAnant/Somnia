@@ -31,7 +31,7 @@ export default function Home() {
         </button>
         <nav aria-label="Somnia">
           <button aria-pressed={!reading} onClick={() => setReading(false)}>
-            Write a dream</button>
+            Share a dream</button>
           <button aria-pressed={reading} onClick={() => { setVisited(true); setReading(true); }}>
             Dream Vault</button>
           <span className="star" aria-hidden>

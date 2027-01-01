@@ -7,14 +7,14 @@
   height: 100dvh;
   padding-top: var(--app-bar-height, 56px);
   color: #fff;
-  font-family: var(--font-lato, Lato), sans-serif;
+  font-family: var(--font-lato), sans-serif;
 }
 
 .heading {
   flex: none;
   margin: 0;
   padding: 28px 20px 20px;
-  font-family: var(--font-montserrat, Montserrat), sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
   font-size: clamp(24px, 3vw, 40px);
   font-weight: 600;
   line-height: 1.25;
@@ -45,7 +45,7 @@
   align-items: center;
   gap: 10px;
   color: #b4c6d5;
-  font: 500 14px/1.4 Roboto, sans-serif;
+  font: 500 14px/1.4 var(--font-roboto), sans-serif;
 }
 
 .text {
@@ -98,9 +98,14 @@
   transition: background-color 160ms ease;
 }
 
-.addDream:hover,
 .addDream:active {
   background: #222;
+}
+
+@media (hover: hover) {
+  .addDream:hover {
+    background: #222;
+  }
 }
 
 .addDream:focus-visible {
@@ -121,6 +126,37 @@
 
   .dreams {
     padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 600px) {
+  .heading {
+    padding: 22px 12px 14px;
+    font-size: min(22px, 6.4vw);
+  }
+
+  .card {
+    width: calc(100% - 24px);
+    margin-bottom: 12px;
+    padding: 16px;
+  }
+
+  .text {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .addDream {
+    width: 50px;
+    min-height: 50px;
+  }
+}
+
+/* Phones on their side: give the height to the dreams. */
+@media (max-height: 500px) {
+  .heading {
+    padding: 14px 12px 8px;
+    font-size: 18px;
   }
 }
 

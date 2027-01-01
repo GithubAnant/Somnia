@@ -6,7 +6,7 @@
   min-height: 100vh;
   min-height: 100svh;
   padding: 64px 16px;
-  font-family: var(--font-montserrat, Montserrat), sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
 }
 
 .content {
@@ -139,7 +139,7 @@
   padding: 8px 16px;
   background: #4caf50;
   color: #fff;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-roboto), sans-serif;
   font-size: 14px;
 }
 

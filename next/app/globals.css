@@ -1,21 +1,17 @@
-@font-face{font-family:Montserrat;src:url('/assets/fonts/Montserrat-Regular.ttf');font-weight:400;font-display:swap}
-@font-face{font-family:Montserrat;src:url('/assets/fonts/Montserrat-Light.ttf');font-weight:300;font-display:swap}
-@font-face{font-family:Montserrat;src:url('/assets/fonts/Montserrat-SemiBold.ttf');font-weight:600;font-display:swap}
-@font-face{font-family:Lato;src:url('/assets/fonts/Lato-Light.ttf');font-weight:300 400;font-display:swap}
-@font-face{font-family:Lato;src:url('/assets/fonts/Lato-Bold.ttf');font-weight:700;font-display:swap}
-@font-face{font-family:Lato;src:url('/assets/fonts/Lato-Italic.ttf');font-style:italic;font-display:swap}
 * {box-sizing:border-box}
-body {margin:0; background:black; color:white; font:14px Roboto,sans-serif}
-main {min-height:100dvh; background:url('/assets/images/hero_background.jpg') center/cover}
+body {margin:0; background:black; color:white; font:14px var(--font-roboto),sans-serif}
+main {min-height:100dvh; background:#03182a url('/assets/images/sky.webp') center/cover}
+@media(max-width:600px) and (orientation:portrait){main{background-image:url('/assets/images/sky-phone.webp')}}
+button,a,textarea {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button {font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 header {position:fixed;inset:0 0 auto;height:56px;display:grid;place-items:center;background:#000;z-index:5}
 .menu {position:absolute;left:clamp(4px,1.4vw,24px);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-.menu:hover {background:#ffffff14}
+@media(hover:hover){.menu:hover {background:#ffffff14}}
 header::after {content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#5d7f99 25%,#5d7f99 75%,transparent)}
 /* Equal columns let the star glide exactly one column with a transform alone. */
 nav {position:relative;display:grid;grid-template-columns:1fr 1fr;height:100%}
-nav button {padding:0 clamp(10px,1.6vw,20px);color:#8f9aa6;font:600 clamp(13px,3.6vw,16px) Montserrat,sans-serif;white-space:nowrap;transition:color .6s cubic-bezier(.22,1,.36,1)}
-nav button:hover {color:#d3dce5}
+nav button {padding:0 clamp(10px,1.6vw,20px);color:#8f9aa6;font:600 clamp(13px,3.6vw,16px) var(--font-montserrat),sans-serif;white-space:nowrap;transition:color .6s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){nav button:hover {color:#d3dce5}}
 nav button[aria-pressed=true] {color:white}
 nav button:focus-visible {outline:2px solid #85ddff;outline-offset:-8px;border-radius:10px}
 .star {position:absolute;z-index:1;left:0;bottom:-9px;width:50%;height:18px;display:grid;place-items:center;pointer-events:none;will-change:transform;transition:transform .7s cubic-bezier(.22,1,.36,1)}
@@ -41,10 +37,10 @@ dialog a {display:flex;align-items:center;gap:12px;justify-content:center;color:
     border: 2px solid transparent;
     border-radius: 10px;
   }
-  *::-webkit-scrollbar-thumb:hover { background-color: rgb(210 234 255 / 80%); }
+@media(hover:hover){  *::-webkit-scrollbar-thumb:hover { background-color: rgb(210 234 255 / 80%); }}
   *::-webkit-scrollbar-thumb:active { background-color: #e1f2ff; }
   textarea::-webkit-scrollbar-thumb { background-color: #587790; }
-  textarea::-webkit-scrollbar-thumb:hover { background-color: #26465f; }
+@media(hover:hover){  textarea::-webkit-scrollbar-thumb:hover { background-color: #26465f; }}
 }
 @supports not selector(::-webkit-scrollbar) {
   * { scrollbar-width: thin; scrollbar-color: #8daec6 transparent; }
