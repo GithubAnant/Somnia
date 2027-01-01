@@ -1,0 +1,158 @@
+.stage {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 64px 16px;
+  font-family: var(--font-montserrat, Montserrat), sans-serif;
+}
+
+.content {
+  width: 100%;
+}
+
+.heading {
+  margin: 0 0 clamp(6px, 1.2svh, 16px);
+  color: #fff;
+  font-size: clamp(24px, 3.3vw, 64px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(10px, 1.9svh, 24px);
+  width: clamp(min(100%, 400px), 70vw, 100%);
+  margin-inline: auto;
+}
+
+.field {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline-start: 14px;
+  border: 3px solid #000;
+  background: #fff;
+  color: #1d1b20;
+}
+
+.moon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  color: rgb(158 152 152 / 54%);
+}
+
+.inputArea {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.sizer,
+.textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 12px 14px 6px;
+  border: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.sizer {
+  visibility: hidden;
+  max-height: calc(16.9em + 40px);
+  max-height: calc(13 * 1lh + 28px);
+  overflow: hidden;
+}
+
+.textarea {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  resize: none;
+}
+
+.textarea::placeholder {
+  color: rgb(118 115 115 / 69%);
+  opacity: 1;
+}
+
+.post {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: 8px;
+  min-height: clamp(32px, 5svh, 40px);
+  margin-inline-end: 0.25vw;
+  padding-inline: 23px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(to bottom right, #013e4f, #01234b);
+  color: #e5e3e3;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 300;
+  cursor: pointer;
+}
+
+.post:focus-visible {
+  outline: 2px solid #e5e3e3;
+  outline-offset: 2px;
+}
+
+.post:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.send {
+  width: 20px;
+  height: 20px;
+}
+
+.notices {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 16px;
+  background: #4caf50;
+  color: #fff;
+  font-family: Roboto, sans-serif;
+  font-size: 14px;
+}
+
+.notice[data-kind='error'] {
+  background: #a12622;
+}
+
+@media (pointer: coarse) {
+  .inputArea {
+    font-size: 16px;
+  }
+
+  .post {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,24 @@
+@font-face{font-family:Montserrat;src:url('/assets/fonts/Montserrat-Regular.ttf');font-weight:400;font-display:swap}
+@font-face{font-family:Montserrat;src:url('/assets/fonts/Montserrat-Light.ttf');font-weight:300;font-display:swap}
+@font-face{font-family:Montserrat;src:url('/assets/fonts/Montserrat-SemiBold.ttf');font-weight:600;font-display:swap}
+@font-face{font-family:Lato;src:url('/assets/fonts/Lato-Light.ttf');font-weight:300 400;font-display:swap}
+@font-face{font-family:Lato;src:url('/assets/fonts/Lato-Bold.ttf');font-weight:700;font-display:swap}
+@font-face{font-family:Lato;src:url('/assets/fonts/Lato-Italic.ttf');font-style:italic;font-display:swap}
+* {box-sizing:border-box}
+body {margin:0; background:black; color:white; font:14px Roboto,sans-serif}
+main {min-height:100dvh; background:url('/assets/images/hero_background.jpg') center/cover}
+button {font:inherit;cursor:pointer;color:inherit;background:none;border:none}
+header {position:fixed;inset:0 0 auto;height:56px;display:grid;place-items:center;background:black;z-index:5}
+header.vault {background:transparent}
+.menu {position:absolute;left:4px;width:48px;height:48px;display:grid;place-items:center}
+nav {display:flex}
+nav button {border:1px solid currentColor;border-radius:3px 0;color:#737373;height:36px;padding:0 clamp(10px,calc(22vw - 60px),27px);font-weight:500;letter-spacing:.1px;transition:color .18s, background .18s}
+nav button[aria-pressed=true] {color:white;cursor:default}
+nav button:hover {background:#ffffff0d}
+dialog {margin:0;padding:18px 0 0;max-height:none;height:100dvh;width:min(304px,85vw);background:#000d;color:white;border:0;border-radius:0 16px 16px 0}
+dialog[open] {display:grid;align-content:center;animation:slide .2s ease-out}
+dialog::backdrop {background:#0008}
+dialog a {display:flex;align-items:center;gap:12px;justify-content:center;color:inherit;text-decoration:none;height:64px;letter-spacing:.25px}
+@keyframes slide {from {transform:translateX(-100%)}}
+@media(max-width:360px){nav{margin-left:36px}nav button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:0s!important}}

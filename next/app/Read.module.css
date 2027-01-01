@@ -1,0 +1,134 @@
+.read {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: var(--app-bar-height, 56px);
+  color: #fff;
+  font-family: var(--font-lato, Lato), sans-serif;
+}
+
+.heading {
+  flex: none;
+  margin: 0;
+  padding: 20px;
+  font-family: var(--font-montserrat, Montserrat), sans-serif;
+  font-size: clamp(22px, 3.3vw, 64px);
+  font-weight: 600;
+  line-height: 1.43;
+  text-align: center;
+}
+
+.dreams {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 9px 0;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  list-style: none;
+}
+
+.card {
+  box-sizing: border-box;
+  width: clamp(50%, 25rem, 87%);
+  margin: 0 auto 18px;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgb(0 0 0 / 39.2%);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+}
+
+.card:last-child {
+  margin-bottom: 0;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.43;
+}
+
+.author span {
+  padding: 8px;
+}
+
+.text {
+  margin: 1.43em 0 0;
+  font-size: 17px;
+  line-height: 1.43;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.spinner {
+  box-sizing: border-box;
+  flex: none;
+  align-self: center;
+  width: 36px;
+  height: 36px;
+  border: 4px solid #6750a4;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 850ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.addDream {
+  position: absolute;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  background: #000;
+  box-shadow: 0 3px 5px -1px rgb(0 0 0 / 20%), 0 6px 10px rgb(0 0 0 / 14%), 0 1px 18px rgb(0 0 0 / 12%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.addDream:hover,
+.addDream:active {
+  background: #222;
+}
+
+.addDream:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .dreams {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+
+  .addDream {
+    transition: none;
+  }
+}
