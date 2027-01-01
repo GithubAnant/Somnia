@@ -3,6 +3,7 @@
 import { collection, documentId, limit, onSnapshot, orderBy, query, startAfter, type QueryDocumentSnapshot } from "firebase/firestore";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { db } from "./firebase";
+import Social, {useStats} from "./Social";
 import styles from "./Read.module.css";
 
 type Dream = {
@@ -76,6 +77,7 @@ export default function Read({ onWrite, preview }: { onWrite: () => void; previe
     return unique;
   }, [pages, preview]);
 
+  const stats = useStats(dreams?.map(dream=>dream.id).join(",") ?? "");
   return (
     <section className={styles.read} aria-labelledby="dream-vault-heading">
       <h1 id="dream-vault-heading" className={styles.heading}>
@@ -95,6 +97,7 @@ export default function Read({ onWrite, preview }: { onWrite: () => void; previe
                 <span>Anonymous</span>
               </div>
               <p className={styles.text}>{dream.text}</p>
+              <Social id={dream.id} initial={stats[dream.id]} />
             </li>
           ))}
           {more && <li ref={sentinel} aria-hidden style={{height: 1}} />}

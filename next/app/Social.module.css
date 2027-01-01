@@ -1,0 +1,15 @@
+.social {margin-top:20px;color:#d0dfeb;font:14px/1.5 Roboto,sans-serif}
+.actions,.social form,.social button {display:flex;align-items:center}
+.actions {gap:4px}
+.social button {gap:6px;justify-content:center;min-height:38px;min-width:38px;border-radius:12px}
+.social button:hover {background:#ffffff12}
+.social button[aria-pressed=true] {color:#85ddff;background:#6bcaff20}
+.social button[aria-label=Downvote][aria-pressed=true] {color:#ffb49c;background:#ffb49c20}
+.social button:disabled {opacity:.55;cursor:default}
+.social output {min-width:18px;text-align:center;font-weight:500}
+.actions button:last-child {margin-left:auto}
+.social form {gap:8px;margin:10px 0}
+.social textarea {font:inherit;flex:1;min-width:0;padding:10px;resize:vertical;border:1px solid #ffffff40;border-radius:10px;background:#0004;color:white}
+.social textarea::placeholder {color:#a9bdcd}
+.social p {white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+.social strong {display:block;color:white;font-weight:500;margin-bottom:3px}
