@@ -32,7 +32,7 @@
 }
 
 .card {
-  width: min(680px, 100% - 32px);
+  width: max(50%, min(860px, 100% - 32px));
   margin: 0 auto 16px;
   padding: 20px;
   border: 1px solid rgb(255 255 255 / 9%);
