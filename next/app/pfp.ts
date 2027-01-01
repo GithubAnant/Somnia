@@ -4,7 +4,6 @@ const skies = [['#0b1026','#3b2f7a'],['#03182b','#14607a'],['#1a0b2e','#8a2f6b']
 const glows = ['#ffe9b0','#d9ecff','#ffc9a3','#e3d4ff','#b8f5e3','#ffd0dd'];
 const skins = ['#f3c9a8','#e0a77e','#c08458','#96603c','#6b4128'];
 const hairs = ['#0b0d1a','#2b1a1a','#5a3222','#b5763a','#d9d4e8','#6a4bc4','#c2557f'];
-const coats = ['#050a16','#050a16','#23263b','#6d7390','#b8713f','#e6e2ee'];
 
 export function pfp(seed: string) {
   let h = 2166136261;
@@ -18,24 +17,28 @@ export function pfp(seed: string) {
   };
   const n = (a: number, b: number) => +(a + r() * (b - a)).toFixed(1);
   const pick = <T,>(list: T[]) => list[Math.floor(r() * list.length)];
-  const draw = pick([cat, planet, human]);
+  const draw = pick([creature, planet, human]);
   const [top, bottom] = pick(skies);
   const glow = pick(glows);
   const stars = Array.from({length: 9}, () => `<circle cx="${n(4,60)}" cy="${n(4,38)}" r="${n(.5,1.2)}" fill="#fff" opacity="${n(.4,1)}"/>`).join('');
   const both = (part: string) => part + `<g transform="matrix(-1 0 0 1 64 0)">${part}</g>`;
 
-  function cat() {
-    const coat = pick(coats), dark = coat !== '#e6e2ee' && coat !== '#6d7390' && coat !== '#b8713f';
-    const ink = dark ? glow : '#0a0f1e', eye = dark ? glow : pick(['#f7e27a','#b8f5c8','#bfe4ff']);
-    const ear = n(8,14), w = n(3.6,4.6), asleep = r() < .25, slit = r() < .5;
-    return `<circle cx="32" cy="27" r="21" fill="${glow}" opacity=".16"/>
-      <path d="M12 68Q12 50 32 50T52 68Z" fill="${coat}"/><ellipse cx="32" cy="37" rx="19" ry="16.5" fill="${coat}"/>` +
-      both(`<path d="M13.5 35L${ear+3} 11Q24 15 30 23Z" fill="${coat}"/><path d="M17.5 27L${ear+6} 16.5Q21 18 24 22Z" fill="#f0a3b5" opacity="${dark ? .35 : .8}"/>` +
-        (asleep ? `<path d="M19.5 36q4.5 4 9 0" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`
-          : `<circle cx="24" cy="36" r="${w}" fill="${eye}"/><ellipse cx="24" cy="36" rx="${slit ? 1 : 2.2}" ry="${slit ? w*.8 : 2.2}" fill="#050a16"/>`) +
-        `<path d="M17 43L7 41.5M17 45.5L8 47.5" stroke="${ink}" stroke-width="1" stroke-linecap="round" opacity=".6"/>` +
-        (r() < .4 ? `<path d="M28.5 21.5v5" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>` : '')) +
-      `<path d="M29.8 41.5h4.4L32 44z" fill="#f0a3b5"/><path d="M28.5 46.5q1.8 1.6 3.5-1.5q1.7 3.1 3.5 1.5" fill="none" stroke="${ink}" stroke-width="1.3" stroke-linecap="round"/>`;
+  function creature() {
+    const kind = pick(['cat','owl','bat','bunny','ghost']), dark = '#050a16';
+    const gap = n(6.5,8), size = n(3,4.2), slit = r() < .5;
+    const body = (w: number, y: number) => `<path d="M${32-w} 68V${y+14}Q${32-w} ${y} 32 ${y}T${32+w} ${y+14}V68Z" fill="${dark}"/>`;
+    const shape = {
+      cat: () => body(18,20) + both(`<path d="M14 36L15 11L28 22Z" fill="${dark}"/>`),
+      owl: () => body(19,17) + both(`<path d="M13 32L12 13L27 19Z" fill="${dark}"/>`) + `<path d="M29.5 39h5L32 44.5z" fill="${glow}"/>`,
+      bat: () => body(14,23) + both(`<path d="M20 42Q6 30 0 40V64H20ZM18 36L20 14L30 25Z" fill="${dark}"/>`),
+      bunny: () => body(16,24) + `<ellipse cx="25" cy="17" rx="4.5" ry="13" fill="${dark}" transform="rotate(-8 25 17)"/><ellipse cx="39" cy="17" rx="4.5" ry="13" fill="${dark}" transform="rotate(${pick([8,24])} 39 17)"/>`,
+      ghost: () => `<path d="M14 66V34a18 18 0 0 1 36 0V66l-6-6-6 6-6-6-6 6-6-6z" fill="#e8eefc"/>`,
+    }[kind]!();
+    const ghost = kind === 'ghost', y = ghost ? 32 : kind === 'bunny' ? 36 : 34;
+    return `<circle cx="32" cy="27" r="21" fill="${glow}" opacity=".16"/>${shape}` +
+      both(`<circle cx="${32-gap}" cy="${y}" r="${size}" fill="${ghost ? dark : glow}"/>` +
+        (ghost ? '' : `<ellipse cx="${32-gap}" cy="${y}" rx="${slit ? .9 : 1.8}" ry="${slit ? size*.8 : 1.8}" fill="${dark}"/>`)) +
+      (ghost ? `<ellipse cx="32" cy="${y+9}" rx="2.6" ry="${n(1.5,4)}" fill="${dark}"/>` : '');
   }
 
   function planet() {
