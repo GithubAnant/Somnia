@@ -1,6 +1,6 @@
 .pfp {display:block;flex:none;width:36px;height:36px;border-radius:50%}
 .social {margin-top:18px;color:#e2ebf3;font:14px/1.5 var(--font-roboto),sans-serif}
-.actions,.votes,.social footer,.social button {display:flex;align-items:center}
+.actions,.votes,.social button {display:flex;align-items:center}
 .actions {gap:8px}
 .social button {gap:8px;justify-content:center;min-height:36px;min-width:36px;border-radius:99px;transition:background .15s,color .15s}
 .votes,.actions>button {background:#ffffff14;border-radius:99px}
@@ -16,19 +16,17 @@
 .social button:disabled {opacity:.5;cursor:default}
 .social output {min-width:18px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
 .thread {margin-top:16px}
-.social form {border-radius:14px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1c;padding:12px 12px 10px 14px}
-.social form:focus-within {box-shadow:inset 0 0 0 1px #85ddff99}
-.social textarea {display:block;font:inherit;font-size:16px;width:100%;padding:0;resize:none;field-sizing:content;min-height:24px;max-height:220px;border:0;outline:none;background:none;color:white}
+.social form {display:flex;align-items:flex-end;gap:8px;padding:5px 5px 5px 18px;border-radius:23px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff14;transition:background .2s,box-shadow .2s}
+.social form:focus-within {background:#ffffff1a;box-shadow:inset 0 0 0 1px #ffffff3d}
+.social textarea {display:block;flex:1;min-width:0;font:16px/24px var(--font-roboto),sans-serif;padding:6px 0;resize:none;field-sizing:content;max-height:204px;border:0;outline:none;background:none;color:white}
 .social textarea::placeholder {color:#a3b6c6}
-.social footer {justify-content:space-between;margin-top:10px;font-size:13px;color:#a3b6c6}
-.social footer button {background:#dbeeff;color:#102235;font-weight:500;min-height:32px;padding:0 16px}
-@media(hover:hover){.social footer button:hover {background:white}}
-.social footer button:disabled {background:#ffffff1f;color:#c9d6e0}
+.social form button {flex:none;width:36px;min-height:36px;background:#dbeeff;color:#102235;transition:background .2s,color .2s}
+.social form button:disabled {opacity:1;background:none;color:#8fa4b6}
+@media(hover:hover){.social form button:not(:disabled):hover {background:white}}
 .thread article {display:flex;gap:10px;padding-top:18px}
 .thread article>div {min-width:0}
 .thread article>svg {flex:none}
 .thread p {white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 0;font-size:15px;color:#e2ebf3}
 .thread strong {color:#b4c6d5;font-size:13px;font-weight:500}
-.thread .empty {margin-top:14px;font-size:14px;color:#a3b6c6}
 .social .error {margin:12px 0 0;color:#ffb49c}
 @media(pointer:coarse){.votes button,.actions>button{min-height:44px;min-width:44px}}

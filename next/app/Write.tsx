@@ -19,6 +19,16 @@ export default function Write() {
   const posting = useRef(false);
   const successSound = useRef<HTMLAudioElement>(null);
 
+  // Keep an unfinished dream through a reload, in this tab only.
+  const restored = useRef(false);
+  useEffect(() => {
+    try {
+      if (restored.current) sessionStorage.setItem('dream', dream);
+      else setDream((current) => current || sessionStorage.getItem('dream') || '');
+    } catch {} // Storage can be blocked; the page works without it.
+    restored.current = true;
+  }, [dream]);
+
   useEffect(() => {
     if (notice?.kind !== 'success') return;
 

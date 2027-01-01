@@ -1,0 +1,40 @@
+.page, .signIn {min-height:100dvh;background:#06131d;color:#e6eef5;font:15px/1.5 var(--font-roboto),sans-serif}
+.page {padding:0 max(16px, calc(50% - 440px)) 48px}
+.page button, .signIn button {min-height:40px;padding:0 14px;border-radius:10px;font-weight:500;transition:background .15s}
+.page button:focus-visible, .signIn button:focus-visible, .page a:focus-visible, .page input:focus-visible {outline:2px solid #85ddff;outline-offset:2px}
+.page button:disabled, .signIn button:disabled {opacity:.5;cursor:default}
+.page h1, .signIn h1 {margin:0;font:600 20px/1.3 var(--font-montserrat),sans-serif}
+
+.signIn {display:grid;place-items:center;padding:24px;text-align:center}
+.signIn p {margin:8px 0 24px;color:#a3b6c6}
+.signIn .primary {background:#dbeeff;color:#102235;min-height:44px;padding:0 22px}
+
+/* The site's own header is fixed; this one belongs to the page. */
+.page .top {position:static;display:flex;align-items:center;gap:8px;height:72px;background:none}
+.page .top::after {content:none}
+.top h1 {margin-right:auto !important}
+.top a {padding:0 14px;color:#a3b6c6;text-decoration:none;font-weight:500}
+.top button {color:#a3b6c6}
+
+.bar {position:sticky;top:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;background:#06131d;border-bottom:1px solid #ffffff1c}
+.tabs {display:flex;gap:4px}
+.tabs button {color:#a3b6c6}
+.tabs button[aria-pressed=true] {color:white;background:#ffffff17}
+.tabs span {margin-left:4px;color:#8fa4b6;font-variant-numeric:tabular-nums}
+.bar input {flex:0 1 260px;height:40px;padding:0 14px;border:1px solid #ffffff2b;border-radius:10px;background:none;color:white;font:16px var(--font-roboto),sans-serif}
+.bar input::placeholder {color:#a3b6c6}
+
+.list {margin:0;padding:0;list-style:none}
+.list li {display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff14}
+.list li > div {flex:1;min-width:0}
+.list li > button {background:#ffffff12}
+.text {margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta {margin:6px 0 0;color:#a3b6c6;font-size:13px;overflow-wrap:anywhere}
+.empty {padding:48px 0;text-align:center;color:#a3b6c6}
+.page .error, .signIn .error {margin:16px 0 0;color:#ffb49c}
+@media (hover:hover) {
+  .list li > button:not(:disabled):hover, .tabs button:hover, .top button:hover {background:#ffffff22}
+  .top a:hover {color:white}
+  .signIn .primary:hover {background:white}
+}
+@media (max-width:600px) {.bar input {flex:1 1 100%}}

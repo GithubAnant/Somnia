@@ -5,7 +5,7 @@ import {pfp} from './pfp';
 import styles from './Social.module.css';
 
 type Stats = {score:number; mine:number; count:number};
-type Reply = {id:number; body:string};
+type Reply = {id:string; body:string};
 const endpoint = '/api/social';
 
 async function request(url:string, options?:RequestInit) {
@@ -46,12 +46,10 @@ export default function Social({id, initial}:{id:string;initial?:Stats}) {
   const [draft,setDraft] = useState('');
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
-  const [loaded,setLoaded] = useState(false);
   const nonce = useRef('');
-  async function read(before?:number) {
-    const rows = await request(endpoint+'?comments&id='+encodeURIComponent(id)+(before?'&before='+before:''));
+  async function read(before?:string) {
+    const rows = await request(endpoint+'?comments&id='+encodeURIComponent(id)+(before?'&before='+encodeURIComponent(before):''));
     setReplies(old=>before?[...old,...rows]:rows);
-    setLoaded(true);
   }
   async function run(action:()=>Promise<void>, message:string) {
     if (busy) return;
@@ -118,11 +116,19 @@ export default function Social({id, initial}:{id:string;initial?:Stats}) {
           await read();
         },'Comment not posted. Try again.');
       }}>
-        <textarea aria-label="Anonymous comment" placeholder="Add a comment…" maxLength={1000}
-          rows={1} value={draft} readOnly={busy} onChange={e=>{nonce.current='';setDraft(e.target.value)}}/>
-        <footer><span>Posting anonymously</span><button disabled={!draft.trim() || busy}>Post</button></footer>
+        <textarea aria-label="Anonymous comment" placeholder="Comment anonymously…" maxLength={1000}
+          rows={1} value={draft} readOnly={busy} enterKeyHint="send"
+          onChange={e=>{nonce.current='';setDraft(e.target.value)}}
+          onKeyDown={e=>{
+            // Enter sends, Shift+Enter adds a line. Leave Enter alone while a language keyboard is composing.
+            if (e.key!=='Enter' || e.shiftKey || e.nativeEvent.isComposing) return;
+            e.preventDefault();
+            e.currentTarget.form?.requestSubmit();
+          }}/>
+        <button aria-label="Post comment" disabled={!draft.trim() || busy}>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/></svg>
+        </button>
       </form>
-      {loaded && !replies.length && <p className={styles.empty}>No comments yet.</p>}
       {replies.map(reply=><article key={reply.id}>
         <Pfp seed={id+':'+reply.id} />
         <div><strong>Anonymous</strong><p>{reply.body}</p></div>
