@@ -2,8 +2,6 @@
 // The seed only feeds the random numbers, so no user text ever reaches the markup.
 const skies = [['#0b1026','#3b2f7a'],['#03182b','#14607a'],['#1a0b2e','#8a2f6b'],['#071a1c','#1c6b5a'],['#0d0f2b','#b0553f'],['#101a3d','#4f7fd1'],['#160a24','#5a3aa8'],['#1c1030','#d0785a']];
 const glows = ['#ffe9b0','#d9ecff','#ffc9a3','#e3d4ff','#b8f5e3','#ffd0dd'];
-const skins = ['#f3c9a8','#e0a77e','#c08458','#96603c','#6b4128'];
-const hairs = ['#0b0d1a','#2b1a1a','#5a3222','#b5763a','#d9d4e8','#6a4bc4','#c2557f'];
 
 export function pfp(seed: string) {
   let h = 2166136261;
@@ -17,7 +15,7 @@ export function pfp(seed: string) {
   };
   const n = (a: number, b: number) => +(a + r() * (b - a)).toFixed(1);
   const pick = <T,>(list: T[]) => list[Math.floor(r() * list.length)];
-  const draw = pick([creature, planet, human]);
+  const draw = pick([creature, planet, sleeper]);
   const [top, bottom] = pick(skies);
   const glow = pick(glows);
   const stars = Array.from({length: 9}, () => `<circle cx="${n(4,60)}" cy="${n(4,38)}" r="${n(.5,1.2)}" fill="#fff" opacity="${n(.4,1)}"/>`).join('');
@@ -53,27 +51,26 @@ export function pfp(seed: string) {
       (r() < .5 ? `<circle cx="${pick([12,52])}" cy="${n(12,17)}" r="${n(2.2,3.5)}" fill="${pick(glows)}"/>` : '');
   }
 
-  // Asleep and faceless: the tilt, pillow, blanket and z's say it without any features.
-  function human() {
-    const skin = pick(skins), hair = pick(hairs), cloth = pick(['#26336b','#4a3a92','#1f6072','#8a3f66','#c9c3e6']);
-    const style = Math.floor(r() * 6), side = pick([1,-1]), tilt = n(12,20);
-    const back = [
-      '', // short
-      `<path d="M15 32Q15 11 32 11T49 32V58H15Z" fill="${hair}"/>`, // long
-      `<circle cx="32" cy="10" r="6.5" fill="${hair}"/>`, // bun
-      [[18,24],[24,16],[32,13],[40,16],[46,24],[17,33],[47,33]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${hair}"/>`).join(''), // curls
-      `<path d="M15 32Q15 11 32 11T49 32V41Q49 46 44 46H20Q15 46 15 41Z" fill="${hair}"/>`, // bob
-      '', // nightcap
-    ][style];
-    const fringe = r() < .5 ? `<path d="M18.5 32Q17 14 32 14T45.5 32Q43 24 36 22Q28 27 18.5 32Z" fill="${hair}"/>`
-      : `<path d="M18.5 32Q17 14 32 14T45.5 32Q44 25 42 25H22Q20 25 18.5 32Z" fill="${hair}"/>`;
-    const cap = style === 5 ? `<path d="M18 24Q20 9 34 8Q50 8 54 25Q46 17 45 24Z" fill="${cloth}"/><rect x="16.5" y="21" width="31" height="6" rx="3" fill="${glow}"/><circle cx="54" cy="27" r="3.6" fill="${glow}"/>` : '';
-    const z = (x: number, y: number, w: number) => `<path d="M${x} ${y}h${w}l${-w} ${w}h${w}" fill="none" stroke="${glow}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
-    return `<circle cx="32" cy="27" r="23" fill="${glow}" opacity=".14"/>` +
-      `<g transform="${side < 0 ? 'matrix(-1 0 0 1 64 0)' : ''}"><rect x="18" y="33" width="50" height="24" rx="11" fill="#dfe3f5" transform="rotate(-8 43 45)"/>` +
-      `<g transform="translate(2 4) rotate(${tilt} 32 40)">${back}<path d="M19.5 30Q19.5 17 32 17T44.5 30Q44.5 47 32 47T19.5 30Z" fill="${skin}"/>${fringe}${cap}</g>` +
-      `<path d="M-2 68V55Q14 44 32 48T66 51V68Z" fill="${cloth}"/><path d="M-2 55Q14 44 32 48T66 51" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.4"/></g>` +
-      (side > 0 ? z(13,20,5) + z(8,11,3.5) : z(46,20,5) + z(52.5,11,3.5));
+  // The plain profile icon, dressed for bed.
+  function sleeper() {
+    const tone = pick(['#c9d8f5','#d8cdf5','#bfe6e0','#f3cfdc','#f5dcc0']);
+    const cloth = pick(['#26336b','#4a3a92','#1f6072','#8a3f66']);
+    const look = pick(['cap','cap','mask','blanket','moon','stars','cloud','headphones']);
+    const star = (x: number, y: number, w: number) => `<path d="M${x} ${y-w}Q${x} ${y} ${x+w} ${y}Q${x} ${y} ${x} ${y+w}Q${x} ${y} ${x-w} ${y}Q${x} ${y} ${x} ${y-w}Z" fill="#fff3c4"/>`;
+    const z = (x: number, y: number, w: number) => `<path d="M${x} ${y}h${w}l${-w} ${w}h${w}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const behind = look === 'moon' ? `<path d="M37 5A24 24 0 1 0 57 38A20 20 0 0 1 37 5Z" fill="#fff3c4"/>`
+      : look === 'blanket' ? `<path d="M10 68V34Q10 9 32 9T54 34V68Z" fill="${cloth}"/>` : '';
+    const front = {
+      cap: `<path d="M19 24Q20 8 35 8Q51 9 54 27Q47 19 45 24Z" fill="${cloth}"/><rect x="17.5" y="20.5" width="29" height="6" rx="3" fill="${glow}"/><circle cx="54" cy="29" r="3.8" fill="${glow}"/>`,
+      mask: `<path d="M19.5 27h25" stroke="${cloth}" stroke-width="3"/><rect x="20.5" y="21.5" width="23" height="11.5" rx="5.7" fill="${cloth}" stroke="${glow}" stroke-width="1.6"/>`,
+      blanket: `<path d="M10 68V56Q22 64 32 64T54 56V68Z" fill="${cloth}"/>`,
+      moon: '',
+      stars: star(17,19,4.5) + star(32,9.5,6) + star(47,19,4.5),
+      cloud: `<path d="M-2 68V56a9 9 0 0 1 14-5a11 11 0 0 1 19-1a10 10 0 0 1 17 1a9 9 0 0 1 18 5V68Z" fill="#f1f3ff"/>`,
+      headphones: `<path d="M19 29V27a13 13 0 0 1 26 0v2" fill="none" stroke="${cloth}" stroke-width="3.4"/><rect x="15.5" y="25" width="6.5" height="11" rx="3.2" fill="${cloth}"/><rect x="42" y="25" width="6.5" height="11" rx="3.2" fill="${cloth}"/>`,
+    }[look]!;
+    return `${behind}<path d="M10 68Q10 45 32 45T54 68Z" fill="${tone}"/><circle cx="32" cy="28" r="12.5" fill="${tone}"/>${front}` +
+      (look !== 'stars' && look !== 'moon' && look !== 'blanket' && (look === 'mask' || r() < .6) ? z(10,19,4.5) + z(15,11.5,3.2) : '');
   }
 
   const art = draw();
