@@ -36,10 +36,7 @@ dialog a {display:flex;align-items:center;gap:12px;justify-content:center;color:
   }
   *::-webkit-scrollbar-thumb:hover { background-color: rgb(210 234 255 / 80%); }
   *::-webkit-scrollbar-thumb:active { background-color: #e1f2ff; }
-  textarea::-webkit-scrollbar-thumb { background-color: #587790; }
-  textarea::-webkit-scrollbar-thumb:hover { background-color: #26465f; }
 }
 @supports not selector(::-webkit-scrollbar) {
   * { scrollbar-width: thin; scrollbar-color: #8daec6 transparent; }
-  textarea { scrollbar-color: #587790 transparent; }
 }

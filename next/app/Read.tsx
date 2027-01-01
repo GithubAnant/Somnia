@@ -1,9 +1,9 @@
 "use client";
 
-import { collection, documentId, limit, onSnapshot, orderBy, query, startAfter, type QueryDocumentSnapshot } from "firebase/firestore";
+import { collection, limit, onSnapshot, orderBy, query, startAfter, type QueryDocumentSnapshot } from "firebase/firestore";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { db } from "./firebase";
-import Social, {useStats} from "./Social";
+import Social, {Moon, useStats} from "./Social";
 import styles from "./Read.module.css";
 
 type Dream = {
@@ -29,11 +29,12 @@ export default function Read({ onWrite, preview }: { onWrite: () => void; previe
     for (let i = 0; i < requested; i++) {
       const previous = pages[i - 1];
       if (i && previous?.length !== pageSize) break;
-      const cursor = previous?.at(-1)?.id;
+      const last = previous?.at(-1);
+      const cursor = last?.id;
       if (subs[i] && subs[i].cursor === cursor) continue;
       subs.splice(i).forEach(sub => sub.stop());
-      const q = query(collection(db, "dreams"), orderBy(documentId()),
-        ...(cursor ? [startAfter(cursor)] : []), limit(pageSize));
+      const q = query(collection(db, "dreams"), orderBy("timestamp", "desc"),
+        ...(last ? [startAfter(last)] : []), limit(pageSize));
       const stop = onSnapshot(q, snapshot => {
         setPages(current => {
           const next = current.slice();
@@ -91,9 +92,7 @@ export default function Read({ onWrite, preview }: { onWrite: () => void; previe
           {dreams.map((dream) => (
             <li className={styles.card} key={dream.id}>
               <div className={styles.author}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                </svg>
+                <Moon />
                 <span>Anonymous</span>
               </div>
               <p className={styles.text}>{dream.text}</p>
@@ -107,12 +106,13 @@ export default function Read({ onWrite, preview }: { onWrite: () => void; previe
       <button
         type="button"
         className={styles.addDream}
+        aria-label="Add your own"
         onClick={onWrite}
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
         </svg>
-        Add your own
+        <span>Add your own</span>
       </button>
     </section>
   );

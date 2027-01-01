@@ -6,6 +6,7 @@ const firstPage = unstable_cache(async () => {
   // Use the public reader's permissions. Cache only the text shown in the vault.
   const url = new URL(`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/dreams`);
   url.searchParams.set('pageSize', '20');
+  url.searchParams.set('orderBy', 'timestamp desc');
   url.searchParams.set('mask.fieldPaths', 'text');
   const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error('Vault unavailable');
@@ -14,7 +15,7 @@ const firstPage = unstable_cache(async () => {
     id: doc.name.split('/').pop(),
     text: doc.fields?.text?.stringValue ?? '',
   }));
-}, ['somnia-first-page', process.env.NEXT_PUBLIC_FIREBASE_CONFIG ?? ''], { revalidate: 30 });
+}, ['somnia-newest-page', process.env.NEXT_PUBLIC_FIREBASE_CONFIG ?? ''], { revalidate: 30 });
 
 export async function GET() {
   if (!allowed('vault', 300)) return limited();

@@ -13,11 +13,11 @@
 .heading {
   flex: none;
   margin: 0;
-  padding: 20px;
+  padding: 28px 20px 20px;
   font-family: var(--font-montserrat, Montserrat), sans-serif;
-  font-size: clamp(22px, 3.3vw, 64px);
+  font-size: clamp(24px, 3vw, 40px);
   font-weight: 600;
-  line-height: 1.43;
+  line-height: 1.25;
   text-align: center;
 }
 
@@ -32,36 +32,27 @@
 }
 
 .card {
-  box-sizing: border-box;
-  width: clamp(50%, 25rem, 87%);
-  margin: 0 auto 18px;
-  padding: 15px;
-  border-radius: 15px;
-  background: rgb(0 0 0 / 39.2%);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
-}
-
-.card:last-child {
-  margin-bottom: 0;
+  width: min(680px, 100% - 32px);
+  margin: 0 auto 16px;
+  padding: 20px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 18px;
+  background: rgb(2 12 20 / 66%);
 }
 
 .author {
   display: flex;
   align-items: center;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.43;
-}
-
-.author span {
-  padding: 8px;
+  gap: 10px;
+  color: #b4c6d5;
+  font: 500 14px/1.4 Roboto, sans-serif;
 }
 
 .text {
-  margin: 1.43em 0 0;
-  font-size: 17px;
-  line-height: 1.43;
-  text-align: center;
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+  text-align: left;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -72,7 +63,7 @@
   align-self: center;
   width: 36px;
   height: 36px;
-  border: 4px solid #6750a4;
+  border: 3px solid #85ddff;
   border-right-color: transparent;
   border-radius: 50%;
   animation: spin 850ms linear infinite;
@@ -95,8 +86,8 @@
   gap: 4px;
   min-height: 56px;
   padding: 0 20px;
-  border: 0;
-  border-radius: 16px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 99px;
   background: #000;
   box-shadow: 0 3px 5px -1px rgb(0 0 0 / 20%), 0 6px 10px rgb(0 0 0 / 14%), 0 1px 18px rgb(0 0 0 / 12%);
   color: #fff;
@@ -117,7 +108,17 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1040px) {
+  .addDream {
+    width: 56px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .addDream span {
+    display: none;
+  }
+
   .dreams {
     padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   }

@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { db } from './firebase';
 import styles from './Write.module.css';
 
-const dreamHint = 'Write about year dreams here....(minimum 50 words)';
+const minimum = 50; // Characters, as in the original app.
+const dreamHint = 'Last night I dreamed…';
 
 type Notice = {
   kind: 'success' | 'error';
@@ -28,7 +29,7 @@ export default function Write() {
 
   async function postDream(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (posting.current || dream.length < 50) return;
+    if (posting.current || dream.trim().length < minimum) return;
 
     posting.current = true;
     setIsPosting(true);
@@ -57,36 +58,26 @@ export default function Write() {
     }
   }
 
+  const missing = minimum - dream.trim().length;
   return (
     <section className={styles.stage}>
       <div className={styles.content}>
         <h1 className={styles.heading}>Somnia. Share your wildest dreams.</h1>
 
         <form className={styles.form} onSubmit={postDream}>
-          <div className={styles.field}>
-            <svg className={styles.moon} viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M11 2a10 10 0 1 0 11 11 8 8 0 0 1-11-11Zm-2.6 3.1a10 10 0 0 0 10.5 10.5A8 8 0 1 1 8.4 5.1Z"
-              />
-            </svg>
-
-            <div className={styles.inputArea}>
-              <div className={styles.sizer} aria-hidden="true">
-                {dream || dreamHint}{'\u200b'}
-              </div>
-              <textarea
-                className={styles.textarea}
-                aria-label="Dream"
-                placeholder={dreamHint}
-                rows={1}
-                value={dream}
-                onChange={(event) => setDream(event.target.value)}
-              />
-            </div>
-          </div>
-
-          <button className={styles.post} type="submit" disabled={isPosting}>
+          <textarea
+            className={styles.textarea}
+            aria-label="Dream"
+            aria-describedby="dream-length"
+            placeholder={dreamHint}
+            value={dream}
+            onChange={(event) => setDream(event.target.value)}
+          />
+          <div className={styles.footer}>
+          <span id="dream-length">
+            {missing > 0 ? `${missing} more ${missing === 1 ? 'character' : 'characters'} to post` : 'Posting anonymously'}
+          </span>
+          <button className={styles.post} type="submit" disabled={isPosting || missing > 0}>
             Post
             <svg className={styles.send} viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -95,6 +86,7 @@ export default function Write() {
               />
             </svg>
           </button>
+          </div>
         </form>
       </div>
 

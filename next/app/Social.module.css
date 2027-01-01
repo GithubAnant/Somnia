@@ -1,25 +1,32 @@
-.social {margin-top:22px;color:#e2ebf3;font:14px/1.5 Roboto,sans-serif}
+.social {margin-top:18px;color:#e2ebf3;font:14px/1.5 Roboto,sans-serif}
 .actions,.votes,.social footer,.social button {display:flex;align-items:center}
-.actions {gap:10px;flex-wrap:wrap}
-.social button {gap:8px;justify-content:center;min-height:36px;min-width:36px;border-radius:99px;transition:background .15s}
-.votes,.actions>button {background:#172d40;border:1px solid #ffffff29;border-radius:99px}
-.actions>button {min-height:38px;padding:0 15px;font-weight:500}
-.social button:hover,.actions>button[aria-expanded=true] {background:#2b455c}
-.social button[aria-pressed=true] {color:#85ddff;background:#6bcaff20}
-.social button[aria-label=Downvote][aria-pressed=true] {color:#ffb49c;background:#ffb49c20}
-.social button:disabled {opacity:.55;cursor:default}
+.actions {gap:8px}
+.social button {gap:8px;justify-content:center;min-height:36px;min-width:36px;border-radius:99px;transition:background .15s,color .15s}
+.votes,.actions>button {background:#ffffff14;border-radius:99px}
+.actions>button {padding:0 14px 0 12px;font-weight:500}
+.social button:hover,.actions>button[aria-expanded=true] {background:#ffffff24}
+.social button:active svg {scale:.88}
+.social button:focus-visible {outline:2px solid #85ddff;outline-offset:2px}
+.votes button[aria-pressed=true] {color:#85ddff}
+.votes button[aria-label=Downvote][aria-pressed=true] {color:#ffb49c}
+.votes:has([aria-label=Upvote][aria-pressed=true]) output {color:#85ddff}
+.votes:has([aria-label=Downvote][aria-pressed=true]) output {color:#ffb49c}
+.social button:disabled {opacity:.5;cursor:default}
 .social output {min-width:18px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
-.thread {margin-top:16px;padding-top:16px;border-top:1px solid #ffffff20}
-.social form {border:1px solid #ffffff35;border-radius:16px;background:#04111bc9;padding:12px}
-.social form:focus-within {border-color:#88c4ed}
-.social textarea {display:block;font:inherit;width:100%;padding:0 2px;resize:vertical;border:0;outline:none;background:none;color:white;min-height:48px}
-.social textarea::placeholder {color:#afc2d2}
-.social footer {justify-content:space-between;gap:6px;font-size:12px;color:#adc1d4}
-.social footer button {background:#dbeeff;color:#102235;font-weight:600;min-height:32px;padding:0 18px;font-size:14px}
+.thread {margin-top:16px}
+.social form {border-radius:14px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1c;padding:12px 12px 10px 14px}
+.social form:focus-within {box-shadow:inset 0 0 0 1px #85ddff99}
+.social textarea {display:block;font:inherit;font-size:16px;width:100%;padding:0;resize:none;field-sizing:content;min-height:24px;max-height:220px;border:0;outline:none;background:none;color:white}
+.social textarea::placeholder {color:#a3b6c6}
+.social footer {justify-content:space-between;margin-top:10px;font-size:13px;color:#a3b6c6}
+.social footer button {background:#dbeeff;color:#102235;font-weight:500;min-height:32px;padding:0 16px}
 .social footer button:hover {background:white}
-.thread article {display:flex;gap:10px;padding:16px 0 6px}
+.social footer button:disabled {background:#ffffff1f;color:#c9d6e0}
+.thread article {display:flex;gap:10px;padding-top:18px}
 .thread article>div {min-width:0}
 .thread article>svg {flex:none}
-.thread p {white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;color:#d6e1eb}
-.thread strong {color:white;font-size:13px;font-weight:500}
-@media(max-width:380px){.actions>button{padding:0 10px}.actions{gap:6px}.social footer{font-size:11px}}
+.thread p {white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 0;font-size:15px;color:#e2ebf3}
+.thread strong {color:#b4c6d5;font-size:13px;font-weight:500}
+.thread .empty {margin-top:14px;font-size:14px;color:#a3b6c6}
+.social .error {margin:12px 0 0;color:#ffb49c}
+@media(pointer:coarse){.votes button,.actions>button{min-height:44px;min-width:44px}}
