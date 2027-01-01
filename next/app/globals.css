@@ -11,17 +11,24 @@ button {font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 header {position:fixed;inset:0 0 auto;height:56px;display:grid;place-items:center;background:#000;z-index:5}
 .menu {position:absolute;left:clamp(4px,1.4vw,24px);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .menu:hover {background:#ffffff14}
-nav {display:flex;height:100%;gap:clamp(18px,3vw,36px)}
-nav button {position:relative;padding:0 2px;color:#999fa7;font-weight:500;letter-spacing:.1px;transition:color .18s}
-nav button::after {content:"";position:absolute;inset:auto 2px 0;height:2px;background:white;transform:scaleX(0);transition:transform .18s ease-out}
-nav button:hover, nav button[aria-pressed=true] {color:white}
-nav button[aria-pressed=true]::after {transform:scaleX(1)}
+header::after {content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#5d7f99 25%,#5d7f99 75%,transparent)}
+/* Equal columns let the star glide exactly one column with a transform alone. */
+nav {position:relative;display:grid;grid-template-columns:1fr 1fr;height:100%}
+nav button {padding:0 clamp(10px,1.6vw,20px);color:#8f9aa6;font:600 clamp(13px,3.6vw,16px) Montserrat,sans-serif;white-space:nowrap;transition:color .6s cubic-bezier(.22,1,.36,1)}
+nav button:hover {color:#d3dce5}
+nav button[aria-pressed=true] {color:white}
+nav button:focus-visible {outline:2px solid #85ddff;outline-offset:-8px;border-radius:10px}
+.star {position:absolute;z-index:1;left:0;bottom:-9px;width:50%;height:18px;display:grid;place-items:center;pointer-events:none;will-change:transform;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.star::before {content:"";position:absolute;width:110px;height:18px;background:radial-gradient(closest-side,#bfe6ff80,#8fd0ff26 45%,transparent)}
+.star svg {position:relative;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+nav button:nth-of-type(2)[aria-pressed=true] ~ .star {transform:translateX(100%)}
+nav button:nth-of-type(2)[aria-pressed=true] ~ .star svg {transform:rotate(90deg)}
 dialog {margin:0;padding:18px 0 0;max-height:none;height:100dvh;width:min(304px,85vw);background:#000d;color:white;border:0;border-radius:0 16px 16px 0}
 dialog[open] {display:grid;align-content:center;animation:slide .2s ease-out}
 dialog::backdrop {background:#0008}
 dialog a {display:flex;align-items:center;gap:12px;justify-content:center;color:inherit;text-decoration:none;height:64px;letter-spacing:.25px}
 @keyframes slide {from {transform:translateX(-100%)}}
-@media(max-width:360px){nav{margin-left:36px}nav button{font-size:13px}}
+@media(max-width:360px){nav{margin-left:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:0s!important}}
 
 /* Keep the track clear so the stars show through. */

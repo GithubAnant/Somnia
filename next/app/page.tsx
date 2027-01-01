@@ -34,6 +34,9 @@ export default function Home() {
             Write a dream</button>
           <button aria-pressed={reading} onClick={() => { setVisited(true); setReading(true); }}>
             Dream Vault</button>
+          <span className="star" aria-hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M12 0Q12.8 11.2 24 12Q12.8 12.8 12 24Q11.2 12.8 0 12Q11.2 11.2 12 0Z"/></svg>
+          </span>
         </nav>
       </header>
       <main>
