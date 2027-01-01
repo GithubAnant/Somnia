@@ -1,15 +1,25 @@
-.social {margin-top:20px;color:#d0dfeb;font:14px/1.5 Roboto,sans-serif}
-.actions,.social form,.social button {display:flex;align-items:center}
-.actions {gap:4px}
-.social button {gap:6px;justify-content:center;min-height:38px;min-width:38px;border-radius:12px}
-.social button:hover {background:#ffffff12}
+.social {margin-top:22px;color:#e2ebf3;font:14px/1.5 Roboto,sans-serif}
+.actions,.votes,.social footer,.social button {display:flex;align-items:center}
+.actions {gap:10px;flex-wrap:wrap}
+.social button {gap:8px;justify-content:center;min-height:36px;min-width:36px;border-radius:99px;transition:background .15s}
+.votes,.actions>button {background:#172d40;border:1px solid #ffffff29;border-radius:99px}
+.actions>button {min-height:38px;padding:0 15px;font-weight:500}
+.social button:hover,.actions>button[aria-expanded=true] {background:#2b455c}
 .social button[aria-pressed=true] {color:#85ddff;background:#6bcaff20}
 .social button[aria-label=Downvote][aria-pressed=true] {color:#ffb49c;background:#ffb49c20}
 .social button:disabled {opacity:.55;cursor:default}
-.social output {min-width:18px;text-align:center;font-weight:500}
-.actions button:last-child {margin-left:auto}
-.social form {gap:8px;margin:10px 0}
-.social textarea {font:inherit;flex:1;min-width:0;padding:10px;resize:vertical;border:1px solid #ffffff40;border-radius:10px;background:#0004;color:white}
-.social textarea::placeholder {color:#a9bdcd}
-.social p {white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
-.social strong {display:block;color:white;font-weight:500;margin-bottom:3px}
+.social output {min-width:18px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
+.thread {margin-top:16px;padding-top:16px;border-top:1px solid #ffffff20}
+.social form {border:1px solid #ffffff35;border-radius:16px;background:#04111bc9;padding:12px}
+.social form:focus-within {border-color:#88c4ed}
+.social textarea {display:block;font:inherit;width:100%;padding:0 2px;resize:vertical;border:0;outline:none;background:none;color:white;min-height:48px}
+.social textarea::placeholder {color:#afc2d2}
+.social footer {justify-content:space-between;gap:6px;font-size:12px;color:#adc1d4}
+.social footer button {background:#dbeeff;color:#102235;font-weight:600;min-height:32px;padding:0 18px;font-size:14px}
+.social footer button:hover {background:white}
+.thread article {display:flex;gap:10px;padding:16px 0 6px}
+.thread article>div {min-width:0}
+.thread article>svg {flex:none}
+.thread p {white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;color:#d6e1eb}
+.thread strong {color:white;font-size:13px;font-weight:500}
+@media(max-width:380px){.actions>button{padding:0 10px}.actions{gap:6px}.social footer{font-size:11px}}
