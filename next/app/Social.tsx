@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import {pfp} from './pfp';
 import styles from './Social.module.css';
 
 type Stats = {score:number; mine:number; count:number};
@@ -13,12 +14,8 @@ async function request(url:string, options?:RequestInit) {
   return result.json();
 }
 
-export function Moon() {
-  return <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden>
-    <circle cx="14" cy="14" r="14" fill="#23415a"/>
-    <path d="M18 18a7 7 0 0 1-8-10 7 7 0 1 0 8 10Z" fill="#c8e6ff"/>
-    <path d="M18 6v6m-3-3h6" stroke="white" strokeLinecap="round"/>
-  </svg>;
+export function Pfp({seed}:{seed:string}) {
+  return <svg className={styles.pfp} viewBox="0 0 64 64" aria-hidden dangerouslySetInnerHTML={{__html:pfp(seed)}}/>;
 }
 
 export function useStats(ids:string) {
@@ -127,7 +124,7 @@ export default function Social({id, initial}:{id:string;initial?:Stats}) {
       </form>
       {loaded && !replies.length && <p className={styles.empty}>No comments yet.</p>}
       {replies.map(reply=><article key={reply.id}>
-        <Moon />
+        <Pfp seed={id+':'+reply.id} />
         <div><strong>Anonymous</strong><p>{reply.body}</p></div>
       </article>)}
       {replies.length>0 && replies.length<(stats?.count??0) &&

@@ -3,7 +3,7 @@
 import { collection, limit, onSnapshot, orderBy, query, startAfter, type QueryDocumentSnapshot } from "firebase/firestore";
 import { useEffect, useState, useRef, useMemo } from "react";
 import { db } from "./firebase";
-import Social, {Moon, useStats} from "./Social";
+import Social, {Pfp, useStats} from "./Social";
 import styles from "./Read.module.css";
 
 type Dream = {
@@ -92,7 +92,7 @@ export default function Read({ onWrite, preview }: { onWrite: () => void; previe
           {dreams.map((dream) => (
             <li className={styles.card} key={dream.id}>
               <div className={styles.author}>
-                <Moon />
+                <Pfp seed={dream.id} />
                 <span>Anonymous</span>
               </div>
               <p className={styles.text}>{dream.text}</p>

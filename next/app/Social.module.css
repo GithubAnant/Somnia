@@ -1,3 +1,4 @@
+.pfp {display:block;flex:none;width:36px;height:36px;border-radius:50%}
 .social {margin-top:18px;color:#e2ebf3;font:14px/1.5 Roboto,sans-serif}
 .actions,.votes,.social footer,.social button {display:flex;align-items:center}
 .actions {gap:8px}
