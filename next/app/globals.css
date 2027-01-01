@@ -8,18 +8,14 @@
 body {margin:0; background:black; color:white; font:14px Roboto,sans-serif}
 main {min-height:100dvh; background:url('/assets/images/hero_background.jpg') center/cover}
 button {font:inherit;cursor:pointer;color:inherit;background:none;border:none}
-header {position:fixed;inset:0 0 auto;height:68px;display:grid;place-items:center;background:linear-gradient(#000b,transparent);z-index:5}
+header {position:fixed;inset:0 0 auto;height:56px;display:grid;place-items:center;background:#000;z-index:5}
 .menu {position:absolute;left:clamp(4px,1.4vw,24px);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .menu:hover {background:#ffffff14}
-nav {position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:24px;background:#061421eb;border:1px solid #ffffff30;box-shadow:0 4px 20px #0003}
-nav::before {content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:20px;background:#f1f6fa;transition:transform .22s ease-out}
-nav[data-reading=true]::before {transform:translateX(100%)}
-nav button {position:relative;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:20px;color:#bdcbd8;height:36px;padding:0 clamp(10px,2vw,21px);font-weight:500;transition:color .18s}
-nav svg {width:16px;height:16px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
-nav button:hover {color:white}
-nav button[aria-pressed=true] {color:#081827;cursor:default}
-@media(max-width:410px){nav{margin-left:34px}nav button{font-size:13px;padding:0 10px}}
-@media(max-width:355px){nav svg{display:none}}
+nav {display:flex;height:100%;gap:clamp(18px,3vw,36px)}
+nav button {position:relative;padding:0 2px;color:#999fa7;font-weight:500;letter-spacing:.1px;transition:color .18s}
+nav button::after {content:"";position:absolute;inset:auto 2px 0;height:2px;background:white;transform:scaleX(0);transition:transform .18s ease-out}
+nav button:hover, nav button[aria-pressed=true] {color:white}
+nav button[aria-pressed=true]::after {transform:scaleX(1)}
 dialog {margin:0;padding:18px 0 0;max-height:none;height:100dvh;width:min(304px,85vw);background:#000d;color:white;border:0;border-radius:0 16px 16px 0}
 dialog[open] {display:grid;align-content:center;animation:slide .2s ease-out}
 dialog::backdrop {background:#0008}

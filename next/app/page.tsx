@@ -25,16 +25,14 @@ export default function Home() {
   const drawer = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <header className={reading ? 'vault' : ''}>
+      <header>
         <button className="menu" aria-label="Open menu" onClick={() => drawer.current?.showModal()}>
           <svg width="24" height="24" aria-hidden><path stroke="currentColor" strokeWidth="2" d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
-        <nav aria-label="Somnia" data-reading={reading}>
+        <nav aria-label="Somnia">
           <button aria-pressed={!reading} onClick={() => setReading(false)}>
-            <svg viewBox="0 0 24 24" aria-hidden><path d="m15 5 4 4M4 20l5-1L21 7a2.83 2.83 0 0 0-4-4L5 15z"/></svg>
             Write a dream</button>
           <button aria-pressed={reading} onClick={() => { setVisited(true); setReading(true); }}>
-            <svg viewBox="0 0 24 24" aria-hidden><path d="M20 14A9 9 0 0 1 10 4a8.5 8.5 0 1 0 10 10ZM17 2v6m-3-3h6"/></svg>
             Dream Vault</button>
         </nav>
       </header>
